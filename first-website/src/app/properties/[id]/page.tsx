@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apartments } from "../../apartments";
 import { villas } from "../villas";
+import { siteConfig } from "@/lib/site";
 import styles from "../properties.module.css";
 
 const properties = [...villas, ...apartments];
@@ -10,6 +12,45 @@ export function generateStaticParams() {
   return properties.map((property) => ({
     id: property.id,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const property = properties.find((item) => item.id === id);
+
+  if (!property) {
+    return { title: "Property not found" };
+  }
+
+  const isApartment = apartments.some((apartment) => apartment.id === id);
+  const propertyType = isApartment ? "Apartment" : "Villa";
+  const title = `${property.name} – ${propertyType} Design Concept in ${property.area}`;
+  const description = `${property.description} Explore this NOVA ESTATES ${propertyType.toLowerCase()} concept in ${property.location}. Sample website content for demonstration purposes.`;
+  const canonical = `/properties/${property.id}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
+      title,
+      description,
+      url: canonical,
+      images: [{ url: property.image, alt: `${property.name} – ${propertyType} concept` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [property.image],
+    },
+  };
 }
 
 export default async function PropertyDetailsPage({
@@ -44,7 +85,7 @@ export default async function PropertyDetailsPage({
         }}
       >
         <div>
-          <p className={styles.eyebrow}>NOVA ESTATES COLLECTION</p>
+          <p className={styles.eyebrow}>NOVA ESTATES COLLECTION · CONCEPT</p>
           <h1
             style={{
               fontFamily: "Georgia, serif",
@@ -80,7 +121,7 @@ export default async function PropertyDetailsPage({
           }}
         >
           <div>
-            <p className={styles.eyebrow}>THE RESIDENCE</p>
+            <p className={styles.eyebrow}>THE RESIDENCE · CONCEPT</p>
             <h2
               style={{
                 fontFamily: "Georgia, serif",
@@ -97,7 +138,7 @@ export default async function PropertyDetailsPage({
           </div>
 
           <div style={{ borderTop: "1px solid #deded5", paddingTop: "25px" }}>
-            <p className={styles.eyebrow}>PROPERTY OVERVIEW</p>
+            <p className={styles.eyebrow}>SAMPLE PROPERTY OVERVIEW</p>
             <h3 style={{ fontFamily: "Georgia, serif", fontSize: "30px", fontWeight: 400 }}>
               {property.price}
             </h3>
@@ -106,12 +147,15 @@ export default async function PropertyDetailsPage({
             <p>{property.size} Built-up area</p>
             <p>{property.type} {isApartment ? "residence" : "architecture"}</p>
             <p>{property.location}</p>
+            <p style={{ marginTop: "18px", fontSize: "12px", color: "#77796f" }}>
+              Demonstration listing. Details and pricing are sample content, not a live offer.
+            </p>
           </div>
         </div>
 
         <div style={{ marginTop: "70px" }}>
           <Link href="/contact" className={styles.ctaButton}>
-            Enquire about this {propertyLabel} <span className="desktop-arrow">↗</span>
+            Enquire about this {propertyLabel} concept <span className="desktop-arrow">↗</span>
           </Link>
         </div>
       </section>

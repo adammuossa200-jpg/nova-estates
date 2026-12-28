@@ -32,6 +32,51 @@ const properties = [
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
   },
+  {
+    id: 4,
+    name: "The Atria Residence",
+    location: "New Cairo, Egypt",
+    type: "Apartment",
+    price: "EGP 12,400,000",
+    image:
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: 5,
+    name: "The Nile View Penthouse",
+    location: "Maadi, Cairo, Egypt",
+    type: "Apartment",
+    price: "EGP 18,900,000",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: 6,
+    name: "The District Loft",
+    location: "New Cairo, Egypt",
+    type: "Apartment",
+    price: "EGP 9,600,000",
+    image:
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: 7,
+    name: "Westown Residence",
+    location: "Sheikh Zayed, Egypt",
+    type: "Apartment",
+    price: "EGP 11,200,000",
+    image:
+      "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1400&q=85",
+  },
+  {
+    id: 8,
+    name: "The Courtyard Apartment",
+    location: "New Cairo, Egypt",
+    type: "Apartment",
+    price: "EGP 7,800,000",
+    image:
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85",
+  },
 ];
 
 export default function Home() {
@@ -71,7 +116,7 @@ export default function Home() {
         </div>
 
         <div className="hero-bottom">
-          <span>01 — 03 / SELECTED PROPERTIES</span>
+          <span>01 — {properties.length.toString().padStart(2, "0")} / SELECTED PROPERTIES</span>
           <span>CAIRO, EGYPT</span>
         </div>
       </section>
@@ -107,7 +152,7 @@ export default function Home() {
           </div>
 
           <span className="property-count">
-            03 SELECTED PROPERTIES
+            {properties.length.toString().padStart(2, "0")} SELECTED PROPERTIES
           </span>
         </div>
 
@@ -143,11 +188,13 @@ export default function Home() {
           ))}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: "45px" }}>
-          <Link href="/properties" className="text-link">
-            VIEW ALL VILLAS <span className="desktop-arrow">↗</span>
-          </Link>
-        </div>
+        {filter !== "Apartment" && (
+          <div style={{ textAlign: "center", marginTop: "45px" }}>
+            <Link href="/properties" className="text-link">
+              VIEW ALL VILLAS <span className="desktop-arrow">↗</span>
+            </Link>
+          </div>
+        )}
       </section>
 
       <section id="about" className="about">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { apartments } from "./apartments";
+import { apartments } from "../apartments";
 import styles from "../properties/properties.module.css";
 
 export default function ApartmentsPage() {

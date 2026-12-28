@@ -33,7 +33,7 @@ export default function PropertiesPage() {
             across Egypt&apos;s most desirable destinations.
           </p>
           <a href="#collection" className={styles.heroButton}>
-            Explore the collection <span>↗</span>
+            Explore the collection <span className="desktop-arrow">↗</span>
           </a>
         </div>
         <div className={styles.heroBottom}>
@@ -116,7 +116,7 @@ export default function PropertiesPage() {
                     <span className={styles.cardNumber}>
                       0{index + 1}
                     </span>
-                    <span className={styles.imageArrow}>↗</span>
+                    <span className={`${styles.imageArrow} desktop-arrow`}>↗</span>
                   </div>
                 </Link>
 
@@ -144,7 +144,7 @@ export default function PropertiesPage() {
                       href={`/properties/${villa.id}`}
                       className={styles.viewLink}
                     >
-                      View property ↗
+                      View property <span className="desktop-arrow">↗</span>
                     </Link>
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export default function PropertiesPage() {
         <p className={styles.eyebrow}>YOUR NEXT CHAPTER</p>
         <h2>Find a home that<br />feels like yours.</h2>
         <Link href="/contact" className={styles.ctaButton}>
-          Start a conversation ↗
+          Start a conversation <span className="desktop-arrow">↗</span>
         </Link>
       </section>
 

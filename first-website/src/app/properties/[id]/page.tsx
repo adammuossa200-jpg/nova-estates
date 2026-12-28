@@ -67,11 +67,41 @@ export default async function PropertyDetailsPage({
 
   const isApartment = apartments.some((apartment) => apartment.id === id);
   const collectionHref = isApartment ? "/apartments" : "/properties";
-  const collectionLabel = isApartment ? "apartments" : "villas";
+  const collectionLabel = isApartment ? "Apartments" : "Villas";
   const propertyLabel = isApartment ? "apartment" : "villa";
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: collectionLabel,
+        item: new URL(collectionHref, siteConfig.url).href,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: property.name,
+        item: new URL(`/properties/${property.id}`, siteConfig.url).href,
+      },
+    ],
+  };
 
   return (
     <main className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c"),
+        }}
+      />
       <section
         style={{
           minHeight: "520px",
@@ -101,16 +131,13 @@ export default async function PropertyDetailsPage({
       </section>
 
       <section className={styles.collection}>
-        <Link
-          href={collectionHref}
-          style={{
-            color: "#8c7354",
-            textDecoration: "none",
-            fontSize: "12px",
-          }}
-        >
-          ← Back to all {collectionLabel}
-        </Link>
+        <nav aria-label="Breadcrumb" style={{ fontSize: "13px", color: "#77796f" }}>
+          <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</Link>
+          {" / "}
+          <Link href={collectionHref} style={{ color: "inherit", textDecoration: "none" }}>{collectionLabel}</Link>
+          {" / "}
+          <span aria-current="page" style={{ color: "#8c7354" }}>{property.name}</span>
+        </nav>
 
         <div
           style={{

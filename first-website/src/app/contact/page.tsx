@@ -58,10 +58,10 @@ export default function ContactPage() {
             <span>FOLLOW OUR JOURNEY</span>
             <div className={styles.socials}>
               <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-                Instagram ↗
+                Instagram <span className="desktop-arrow">↗</span>
               </a>
               <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">
-                Pinterest ↗
+                Pinterest <span className="desktop-arrow">↗</span>
               </a>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                 className={styles.resetButton}
                 onClick={() => setSubmitted(false)}
               >
-                SEND ANOTHER MESSAGE ↗
+                SEND ANOTHER MESSAGE <span className="desktop-arrow">↗</span>
               </button>
             </div>
           ) : (
@@ -132,7 +132,7 @@ export default function ContactPage() {
               </div>
 
               <button type="submit" className={styles.submitButton}>
-                SEND MESSAGE <span>↗</span>
+                SEND MESSAGE <span className="desktop-arrow">↗</span>
               </button>
             </form>
           )}
@@ -143,7 +143,7 @@ export default function ContactPage() {
         <p className={styles.eyebrow}>THE NOVA COLLECTION</p>
         <h2>Discover a different<br />way of living.</h2>
         <Link href="/properties" className={styles.bannerButton}>
-          EXPLORE OUR VILLAS ↗
+          EXPLORE OUR VILLAS <span className="desktop-arrow">↗</span>
         </Link>
       </section>
 

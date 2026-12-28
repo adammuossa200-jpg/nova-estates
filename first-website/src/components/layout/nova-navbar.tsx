@@ -84,7 +84,6 @@ export default function NovaNavbar() {
             onClick={() => setMenuOpen(false)}
           >
             {link.label}
-            <span>↗</span>
           </Link>
         ))}
 
@@ -93,7 +92,7 @@ export default function NovaNavbar() {
           className={styles.mobileCta}
           onClick={() => setMenuOpen(false)}
         >
-          Get in touch ↗
+          Get in touch
         </Link>
       </div>
     </header>

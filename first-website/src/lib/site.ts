@@ -9,6 +9,7 @@ export const siteConfig = {
     { href: "/", label: "Home" },
     { href: "/properties", label: "Villas" },
     { href: "/apartments", label: "Apartments" },
+    { href: "/locations", label: "Locations" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ],
@@ -18,6 +19,7 @@ export const publicRoutes = [
   "/",
   "/properties",
   "/apartments",
+  "/locations",
   "/about",
   "/contact",
 ] as const;

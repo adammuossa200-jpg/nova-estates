@@ -1,29 +1,41 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 import NovaNavbar from "@/components/layout/nova-navbar";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "NOVA ESTATES | Exceptional Properties",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "NOVA ESTATES | Real Estate Website Concept",
+    template: "%s | NOVA ESTATES",
+  },
   applicationName: "NOVA ESTATES",
-  description:
-    "Discover exceptional villas and apartments with Nova Estates. Explore thoughtfully selected properties in Cairo, Egypt.",
+  description: siteConfig.description,
   keywords: [
     "NOVA ESTATES",
-    "luxury real estate Cairo",
-    "properties in New Cairo",
-    "luxury villas Egypt",
+    "real estate website concept",
+    "villa design Egypt",
+    "apartment design Cairo",
+    "New Cairo architecture",
   ],
+  alternates: {
+    canonical: "/",
+  },
   verification: {
     google: "hM3qa2JZ0wdLFez2orFBv_1VbbdMvd5xvwQ_aa9MPPs",
   },
   openGraph: {
-    title: "NOVA ESTATES | Exceptional Properties",
+    title: "NOVA ESTATES | Real Estate Website Concept",
     siteName: "NOVA ESTATES",
-    description:
-      "Discover exceptional properties in Cairo, Egypt.",
+    description: siteConfig.description,
     type: "website",
-    url: "https://nova-estates-one.vercel.app/",
+    url: siteConfig.url,
+    locale: "en_EG",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NOVA ESTATES | Real Estate Website Concept",
+    description: siteConfig.description,
   },
 };
 
@@ -32,7 +44,8 @@ const websiteStructuredData = {
   "@type": "WebSite",
   name: "NOVA ESTATES",
   alternateName: "Nova Estates",
-  url: "https://nova-estates-one.vercel.app/",
+  url: siteConfig.url,
+  inLanguage: "en",
 };
 
 export default function RootLayout({
@@ -46,7 +59,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteStructuredData),
+            __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c"),
           }}
         />
       </head>

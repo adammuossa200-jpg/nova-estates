@@ -1,33 +1,40 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { apartments } from "../../apartments";
 import { villas } from "../villas";
 import styles from "../properties.module.css";
 
+const properties = [...villas, ...apartments];
+
 export function generateStaticParams() {
-  return villas.map((villa) => ({
-    id: villa.id,
+  return properties.map((property) => ({
+    id: property.id,
   }));
 }
 
-export default async function VillaDetailsPage({
+export default async function PropertyDetailsPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const villa = villas.find((item) => item.id === id);
+  const property = properties.find((item) => item.id === id);
 
-  if (!villa) {
+  if (!property) {
     notFound();
   }
+
+  const isApartment = apartments.some((apartment) => apartment.id === id);
+  const collectionHref = isApartment ? "/apartments" : "/properties";
+  const collectionLabel = isApartment ? "apartments" : "villas";
+  const propertyLabel = isApartment ? "apartment" : "villa";
 
   return (
     <main className={styles.page}>
       <section
         style={{
           minHeight: "520px",
-          backgroundImage: `linear-gradient(90deg, rgba(18,24,19,.65), rgba(18,24,19,.05)), url("${villa.image}")`,
+          backgroundImage: `linear-gradient(90deg, rgba(18,24,19,.65), rgba(18,24,19,.05)), url("${property.image}")`,
           backgroundPosition: "center",
           backgroundSize: "cover",
           display: "flex",
@@ -46,22 +53,22 @@ export default async function VillaDetailsPage({
               margin: "0 0 15px",
             }}
           >
-            {villa.name}
+            {property.name}
           </h1>
-          <p>{villa.location}</p>
+          <p>{property.location}</p>
         </div>
       </section>
 
       <section className={styles.collection}>
         <Link
-          href="/properties"
+          href={collectionHref}
           style={{
             color: "#8c7354",
             textDecoration: "none",
             fontSize: "12px",
           }}
         >
-          ← Back to all villas
+          ← Back to all {collectionLabel}
         </Link>
 
         <div
@@ -85,26 +92,26 @@ export default async function VillaDetailsPage({
               A place to call home.
             </h2>
             <p style={{ color: "#77796f", lineHeight: 2, fontSize: "14px" }}>
-              {villa.description}
+              {property.description}
             </p>
           </div>
 
           <div style={{ borderTop: "1px solid #deded5", paddingTop: "25px" }}>
             <p className={styles.eyebrow}>PROPERTY OVERVIEW</p>
             <h3 style={{ fontFamily: "Georgia, serif", fontSize: "30px", fontWeight: 400 }}>
-              {villa.price}
+              {property.price}
             </h3>
-            <p>{villa.beds} Bedrooms</p>
-            <p>{villa.baths} Bathrooms</p>
-            <p>{villa.size} Built-up area</p>
-            <p>{villa.type} architecture</p>
-            <p>{villa.location}</p>
+            <p>{property.beds} Bedrooms</p>
+            <p>{property.baths} Bathrooms</p>
+            <p>{property.size} Built-up area</p>
+            <p>{property.type} {isApartment ? "residence" : "architecture"}</p>
+            <p>{property.location}</p>
           </div>
         </div>
 
         <div style={{ marginTop: "70px" }}>
           <Link href="/contact" className={styles.ctaButton}>
-            Enquire about this villa <span className="desktop-arrow">↗</span>
+            Enquire about this {propertyLabel} <span className="desktop-arrow">↗</span>
           </Link>
         </div>
       </section>

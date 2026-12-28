@@ -188,13 +188,17 @@ export default function Home() {
           ))}
         </div>
 
-        {filter !== "Apartment" && (
-          <div style={{ textAlign: "center", marginTop: "45px" }}>
+        <div style={{ textAlign: "center", marginTop: "45px" }}>
+          {filter === "Apartment" ? (
+            <Link href="/apartments" className="text-link">
+              VIEW ALL APARTMENTS <span className="desktop-arrow">↗</span>
+            </Link>
+          ) : (
             <Link href="/properties" className="text-link">
               VIEW ALL VILLAS <span className="desktop-arrow">↗</span>
             </Link>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <section id="about" className="about">

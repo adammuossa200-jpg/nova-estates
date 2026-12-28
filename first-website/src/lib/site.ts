@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 
-/**
- * Public site settings. Change `url` to the live origin before launch so
- * canonical links, Open Graph URLs, sitemap.xml, and robots.txt stay correct.
- */
 export const siteConfig = {
-  name: "First Website",
+  name: "NOVA ESTATES",
   description:
-    "A fast multi-page website built with Next.js, TypeScript, and Tailwind CSS.",
-  url: "http://localhost:3000",
-  email: "hello@example.com",
+    "A luxury real estate website concept showcasing villa and apartment design ideas in Cairo and across Egypt.",
+  url: "https://nova-estates-one.vercel.app",
   nav: [
     { href: "/", label: "Home" },
+    { href: "/properties", label: "Villas" },
+    { href: "/apartments", label: "Apartments" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ],
 } as const;
 
-export const publicRoutes = ["/", "/about", "/contact"] as const;
+export const publicRoutes = [
+  "/",
+  "/properties",
+  "/apartments",
+  "/about",
+  "/contact",
+] as const;
 
 type PageMetadataInput = {
   title: string;
@@ -47,6 +50,7 @@ export function createPageMetadata({
       url: path,
     },
     twitter: {
+      card: "summary_large_image",
       title: pageTitle,
       description,
     },

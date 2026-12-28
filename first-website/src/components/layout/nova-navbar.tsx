@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -8,7 +7,8 @@ import styles from "./nova-navbar.module.css";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/properties", label: "Our Villas" },
+  { href: "/properties", label: "Villas" },
+  { href: "/apartments", label: "Apartments" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -16,6 +16,10 @@ const links = [
 export default function NovaNavbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    pathname === href ||
+    (href === "/properties" && pathname.startsWith("/properties/") && pathname !== "/apartments");
 
   return (
     <header className={styles.header}>
@@ -34,13 +38,7 @@ export default function NovaNavbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={
-                pathname === link.href ||
-                (link.href === "/properties" &&
-                  pathname.startsWith("/properties/"))
-                  ? styles.active
-                  : ""
-              }
+              className={isActive(link.href) ? styles.active : ""}
             >
               {link.label}
             </Link>
@@ -66,21 +64,13 @@ export default function NovaNavbar() {
 
       <div
         id="mobile-navigation"
-        className={`${styles.mobileNav} ${
-          menuOpen ? styles.mobileNavOpen : ""
-        }`}
+        className={`${styles.mobileNav} ${menuOpen ? styles.mobileNavOpen : ""}`}
       >
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className={
-              pathname === link.href ||
-              (link.href === "/properties" &&
-                pathname.startsWith("/properties/"))
-                ? styles.mobileActive
-                : ""
-            }
+            className={isActive(link.href) ? styles.mobileActive : ""}
             onClick={() => setMenuOpen(false)}
           >
             {link.label}

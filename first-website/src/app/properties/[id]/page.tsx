@@ -104,7 +104,7 @@ export default async function VillaDetailsPage({
 
         <div style={{ marginTop: "70px" }}>
           <Link href="/contact" className={styles.ctaButton}>
-            Enquire about this villa ↗
+            Enquire about this villa <span className="desktop-arrow">↗</span>
           </Link>
         </div>
       </section>

@@ -1,82 +1,13 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import { villas } from "./properties/villas";
+import { apartments } from "./apartments";
 
 const properties = [
-  {
-    id: 1,
-    name: "The Glass Residence",
-    location: "New Cairo, Egypt",
-    type: "Villa",
-    price: "EGP 28,500,000",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 2,
-    name: "Casa del Sol",
-    location: "Sheikh Zayed, Egypt",
-    type: "Villa",
-    price: "EGP 19,800,000",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 3,
-    name: "The Urban Residence",
-    location: "New Cairo, Egypt",
-    type: "Villa",
-    price: "EGP 8,200,000",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 4,
-    name: "The Atria Residence",
-    location: "New Cairo, Egypt",
-    type: "Apartment",
-    price: "EGP 12,400,000",
-    image:
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 5,
-    name: "The Nile View Penthouse",
-    location: "Maadi, Cairo, Egypt",
-    type: "Apartment",
-    price: "EGP 18,900,000",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 6,
-    name: "The District Loft",
-    location: "New Cairo, Egypt",
-    type: "Apartment",
-    price: "EGP 9,600,000",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 7,
-    name: "Westown Residence",
-    location: "Sheikh Zayed, Egypt",
-    type: "Apartment",
-    price: "EGP 11,200,000",
-    image:
-      "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1400&q=85",
-  },
-  {
-    id: 8,
-    name: "The Courtyard Apartment",
-    location: "New Cairo, Egypt",
-    type: "Apartment",
-    price: "EGP 7,800,000",
-    image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85",
-  },
+  ...villas.slice(0, 3).map((property) => ({ ...property, category: "Villa" })),
+  ...apartments.slice(0, 3).map((property) => ({ ...property, category: "Apartment" })),
 ];
 
 export default function Home() {
@@ -85,7 +16,7 @@ export default function Home() {
   const filteredProperties =
     filter === "All"
       ? properties
-      : properties.filter((property) => property.type === filter);
+      : properties.filter((property) => property.category === filter);
 
   return (
     <main>
@@ -105,9 +36,8 @@ export default function Home() {
           </h1>
 
           <p className="hero-description">
-            A considered collection of exceptional
-            properties, designed for the way you
-            want to live.
+            A considered collection of villa and apartment design concepts
+            inspired by contemporary living across Egypt.
           </p>
 
           <a href="#collection" className="light-button">
@@ -116,7 +46,7 @@ export default function Home() {
         </div>
 
         <div className="hero-bottom">
-          <span>01 — {properties.length.toString().padStart(2, "0")} / SELECTED PROPERTIES</span>
+          <span>01 — {properties.length.toString().padStart(2, "0")} / SELECTED CONCEPTS</span>
           <span>CAIRO, EGYPT</span>
         </div>
       </section>
@@ -133,9 +63,9 @@ export default function Home() {
 
           <div className="intro-text">
             <p>
-              At Nova Estates, we believe a home is
-              more than an address. It is a reflection
-              of who you are and how you choose to live.
+              NOVA ESTATES is a fictional luxury real estate website concept.
+              Explore sample villa and apartment designs in New Cairo,
+              Sheikh Zayed, Maadi and Egypt&apos;s North Coast.
             </p>
             <Link href="/about" className="text-link">
               DISCOVER OUR STORY <span className="desktop-arrow">↗</span>
@@ -152,7 +82,7 @@ export default function Home() {
           </div>
 
           <span className="property-count">
-            {properties.length.toString().padStart(2, "0")} SELECTED PROPERTIES
+            {properties.length.toString().padStart(2, "0")} FEATURED CONCEPTS
           </span>
         </div>
 
@@ -171,31 +101,38 @@ export default function Home() {
         <div className="property-grid">
           {filteredProperties.map((property) => (
             <article className="property-card" key={property.id}>
-              <div className="property-image">
-                <img src={property.image} alt={property.name} />
-                <span className="property-type">{property.type}</span>
-                <span className="property-arrow desktop-arrow">↗</span>
-              </div>
-
-              <div className="property-info">
-                <div>
-                  <h3>{property.name}</h3>
-                  <p>{property.location}</p>
+              <Link
+                href={`/properties/${property.id}`}
+                className="property-card-link"
+                style={{ display: "block", color: "inherit", textDecoration: "none" }}
+              >
+                <div className="property-image">
+                  <img src={property.image} alt={`${property.name}, ${property.category} design concept in ${property.location}`} />
+                  <span className="property-type">{property.category}</span>
+                  <span className="property-arrow desktop-arrow">↗</span>
                 </div>
-                <span className="property-price">{property.price}</span>
-              </div>
+
+                <div className="property-info">
+                  <div>
+                    <h3>{property.name}</h3>
+                    <p>{property.location}</p>
+                  </div>
+                  <span className="property-price">{property.price}</span>
+                </div>
+              </Link>
             </article>
           ))}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: "45px" }}>
-          {filter === "Apartment" ? (
-            <Link href="/apartments" className="text-link">
-              VIEW ALL APARTMENTS <span className="desktop-arrow">↗</span>
-            </Link>
-          ) : (
+        <div style={{ textAlign: "center", marginTop: "45px", display: "flex", justifyContent: "center", gap: "28px", flexWrap: "wrap" }}>
+          {filter !== "Apartment" && (
             <Link href="/properties" className="text-link">
               VIEW ALL VILLAS <span className="desktop-arrow">↗</span>
+            </Link>
+          )}
+          {filter !== "Villa" && (
+            <Link href="/apartments" className="text-link">
+              VIEW ALL APARTMENTS <span className="desktop-arrow">↗</span>
             </Link>
           )}
         </div>

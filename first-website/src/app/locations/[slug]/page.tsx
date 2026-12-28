@@ -145,6 +145,40 @@ export default async function LocationDetailPage({
           </p>
         </div>
 
+        <section
+          aria-labelledby="area-overview"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+            gap: "36px",
+            margin: "42px 0 48px",
+            padding: "34px 0",
+            borderTop: "1px solid #deded5",
+            borderBottom: "1px solid #deded5",
+          }}
+        >
+          <div>
+            <p className={styles.eyebrow}>AREA OVERVIEW</p>
+            <h2 id="area-overview" style={{ fontSize: "clamp(24px, 3vw, 34px)", margin: "0 0 16px" }}>
+              Getting to know {location.name}
+            </h2>
+            <p style={{ color: "#77796f", fontSize: "14px", lineHeight: 1.9 }}>
+              {location.overview}
+            </p>
+          </div>
+          <div>
+            <p className={styles.eyebrow}>WHAT TO COMPARE</p>
+            <h2 style={{ fontSize: "22px", margin: "0 0 16px" }}>
+              Before you choose a home
+            </h2>
+            <ul style={{ paddingLeft: "19px", margin: 0, color: "#77796f", fontSize: "13px", lineHeight: 2 }}>
+              {location.considerations.map((item) => (
+                <li key={item} style={{ paddingLeft: "5px", marginBottom: "8px" }}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <div
           style={{
             display: "flex",

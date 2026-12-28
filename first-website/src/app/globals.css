@@ -443,8 +443,13 @@ textarea:focus-visible {
   }
 }
 
-/* Mobile */
+/* Hide decorative arrow icons on mobile */
 @media (max-width: 768px) {
+  .desktop-arrow {
+    display: none !important;
+  }
+
+
   .navbar {
     min-height: 75px;
     padding: 12px 5%;

@@ -99,7 +99,7 @@ export default function AboutPage() {
         <p className={styles.eyebrow}>DISCOVER THE COLLECTION</p>
         <h2>Find your next<br />inspiration.</h2>
         <Link href="/properties" className={styles.ctaButton}>
-          Explore our villas ↗
+          Explore our villas <span className="desktop-arrow">↗</span>
         </Link>
       </section>
 

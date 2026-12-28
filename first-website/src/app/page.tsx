@@ -66,7 +66,7 @@ export default function Home() {
           </p>
 
           <a href="#collection" className="light-button">
-            EXPLORE COLLECTION <span>↗</span>
+            EXPLORE COLLECTION <span className="desktop-arrow">↗</span>
           </a>
         </div>
 
@@ -93,7 +93,7 @@ export default function Home() {
               of who you are and how you choose to live.
             </p>
             <Link href="/about" className="text-link">
-              DISCOVER OUR STORY ↗
+              DISCOVER OUR STORY <span className="desktop-arrow">↗</span>
             </Link>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function Home() {
               <div className="property-image">
                 <img src={property.image} alt={property.name} />
                 <span className="property-type">{property.type}</span>
-                <span className="property-arrow">↗</span>
+                <span className="property-arrow desktop-arrow">↗</span>
               </div>
 
               <div className="property-info">
@@ -145,7 +145,7 @@ export default function Home() {
 
         <div style={{ textAlign: "center", marginTop: "45px" }}>
           <Link href="/properties" className="text-link">
-            VIEW ALL VILLAS ↗
+            VIEW ALL VILLAS <span className="desktop-arrow">↗</span>
           </Link>
         </div>
       </section>
@@ -166,7 +166,7 @@ export default function Home() {
             belonging.
           </p>
           <Link href="/about" className="light-button">
-            GET TO KNOW US ↗
+            GET TO KNOW US <span className="desktop-arrow">↗</span>
           </Link>
         </div>
       </section>
@@ -179,7 +179,7 @@ export default function Home() {
           <em>somewhere.</em>
         </h2>
         <Link href="/contact" className="contact-button">
-          GET IN TOUCH ↗
+          GET IN TOUCH <span className="desktop-arrow">↗</span>
         </Link>
       </section>
 
@@ -189,7 +189,7 @@ export default function Home() {
           <small>ESTATES</small>
         </Link>
         <p>© 2026 NOVA ESTATES. CONCEPT WEBSITE.</p>
-        <Link href="/contact">CONTACT NOVA ↗</Link>
+        <Link href="/contact">CONTACT NOVA <span className="desktop-arrow">↗</span></Link>
       </footer>
     </main>
   );

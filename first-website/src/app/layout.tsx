@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "properties in New Cairo",
     "luxury villas Egypt",
   ],
+  verification: {
+    google: "hM3qa2JZ0wdLFez2orFBv_1VbbdMvd5xvwQ_aa9MPPs",
+  },
   openGraph: {
     title: "Nova Estates | Exceptional Properties",
     description:
